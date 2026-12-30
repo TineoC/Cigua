@@ -12,6 +12,11 @@ Cigua follows [Semantic Versioning](https://semver.org/) from its first release.
 - `hack/e2e/components.sh istio` failed on a node of 2 CPUs: istiod's request of 500m left two of the chart's pods Pending. The test cluster installs istiod with 100m.
 - Backlog: B36 is closed.
 
+### Fixed (docs: the FAQ and the home page give the README's scanner results, 2026-12-30)
+
+- The site's home page gave the model-file false alarms of an older round (0.4%, behind the other scanners); it now gives round 8 (0.3%, level). It also gives the wild-skills result on unseen campaigns (16%, against 32%).
+- The FAQ said the Agent Skills check is behind; it now says where it is ahead and where it is behind.
+
 ### Changed (README: the review level is in the note at the top, 2026-12-30)
 
 - The status note at the top of the README says that Cigua has one maintainer and no external security audit yet. It was said only under Known gaps and Status.

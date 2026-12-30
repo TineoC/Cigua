@@ -97,8 +97,11 @@ It depends on the check, so Cigua measures each one and publishes the numbers,
 losses included.
 
 - **Scanners.** Scored beside other open-source scanners on files Cigua was
-  not tuned on. Model files and MCP servers are about level with the best of
-  them; the Agent Skills check is behind, so do not rely on it alone yet
+  not tuned on. Model files are level with the best of them. On MCP servers it
+  catches about as many poisoned tool descriptions, with fewer false alarms.
+  The Agent Skills check is mixed: ahead on one benchmark's generated attacks
+  and on false alarms, behind on harm in code and on skills found in the wild
+  (16% caught, against 32%), so do not rely on it alone yet
   ([scanner results](scanner-results.md)).
 - **Runtime detectors.** [Cigua Bench](bench.md) scores every detector on
   public datasets, and `cigua coverage` shows for each threat whether it meets
