@@ -50,12 +50,20 @@ Context Protocol (MCP), Agent2Agent (A2A), Agent Skills and `AGENTS.md`.
 
 ### Does Cigua send my prompts or data anywhere?
 
-No. Inspection happens in your environment, by detectors you run. No content
-leaves your network unless a profile explicitly enables it. The only outbound
-calls are the threat-intel sync, which sends package names and versions to
-OSV.dev when you run it and downloads lists and feeds you ask for
-([how Cigua stays current](threat-intel.md)), and
-whatever upstream LLM you already call.
+Not by default. Inspection happens in your environment, by detectors you run,
+and a scan makes no network call. Content leaves your network only when you
+turn on something that sends it, such as:
+
+- **The LLM judge for skills**, off by default. `--judge claude` sends the
+  text files of each skill it rates, with what looks like a secret redacted,
+  and the rules' findings to the Anthropic API
+  ([what is sent and what is not](guides/02-scan-in-ci.md#an-opt-in-llm-judge-for-skills)).
+- **A profile** that explicitly enables a detector outside your network.
+
+Apart from content, the threat-intel sync sends package names and versions to
+OSV.dev when you run it, and downloads lists and feeds you ask for
+([how Cigua stays current](threat-intel.md)). The runtime guard also forwards
+your traffic to whatever upstream LLM you already call.
 
 ### Is it free? Is there a paid version I'll be pushed to?
 

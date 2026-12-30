@@ -7,7 +7,7 @@ malicious model file, a poisoned MCP tool, a leaked API key). The other is
 clean.
 
 Everything runs on your machine. You don't need Docker, Kubernetes or an
-LLM API key. A scan makes no network call.
+LLM API key. The scans in this guide make no network call.
 
 > **Status:** part of v0.1, the scanner and the CI gate. v0.1 is not tagged yet.
 >

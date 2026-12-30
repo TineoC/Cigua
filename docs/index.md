@@ -12,7 +12,7 @@ Cigua scans a repository for the AI tooling that can run code on your
 machine: model files that execute when loaded, MCP servers that launch more
 than they should, and malicious Agent Skills. One offline command gates the
 pull request, and its SARIF goes to GitHub code scanning. Open source
-(Apache-2.0), no account, and nothing leaves your machine.
+(Apache-2.0), no account, and by default nothing leaves your machine.
 
 [Get started in 15 minutes](guides/01-getting-started.md){ .md-button .md-button--primary }
 [See the results](scanner-results.md){ .md-button }
@@ -39,7 +39,9 @@ pull request, and its SARIF goes to GitHub code scanning. Open source
 | Agent Skills and `AGENTS.md` | Malicious instructions and scripts |
 | All of the above | Secrets |
 
-The scan is offline. It reads files and calls no service.
+By default the scan is offline: it reads files and calls no service. The
+opt-in `--judge claude` sends the text of skills to the Anthropic API
+([what is sent](guides/02-scan-in-ci.md#an-opt-in-llm-judge-for-skills)).
 
 ## Scan your own project
 

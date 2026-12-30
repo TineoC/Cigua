@@ -58,7 +58,8 @@ skills and model repositories that were collected in the wild.
 
 Cigua is the check for that moment. It reads those files before they merge,
 says what it found and on which line, and fails the build when the finding is
-serious. It runs on your machine, with no account, and nothing is uploaded.
+serious. It runs on your machine, with no account, and by default nothing is
+uploaded.
 
 ## What sets Cigua apart
 
@@ -79,8 +80,10 @@ agents at run time: other tools do both. The differences are specific.
 - **Quiet enough to stay switched on.** A gate that blocks harmless work gets
   turned off. Cigua flags 0.3% of genuine MCP servers (2.9% for the best
   other scanner) and 4.5% of safe skills (9.0%).
-- **Offline, with rules you can read.** No account, no upload and no model
-  call: a test runs the scan with the network denied by the operating
+- **Offline by default, with rules you can read.** No account, no upload and
+  no model call, unless you ask for the
+  [LLM judge](docs/guides/02-scan-in-ci.md#an-opt-in-llm-judge-for-skills): a
+  test runs the default scan with the network denied by the operating
   system. A finding names its rule, the file and the line, and the same
   input always gives the same answer. A model file no scanner can read is
   listed, not passed without a word.
@@ -139,8 +142,10 @@ It can also compare skills with a signed feed of known malicious ones. That
 part is built, but [no feed is published yet](docs/threat-intel.md#known-malicious-skills),
 so today a scan goes by the rules alone and says so.
 
-The scan is offline. It reads files, calls no service, and nothing leaves
-your machine.
+By default the scan is offline: it reads files, calls no service, and nothing
+leaves your machine. If you turn on the opt-in `--judge claude`, it sends the
+text of skills to the Anthropic API
+([what is sent](docs/guides/02-scan-in-ci.md#an-opt-in-llm-judge-for-skills)).
 
 ## Start here: scan a repository
 
